@@ -22,7 +22,7 @@ services:
     image: toef80/taski_frontend
     restart: unless-stopped
     env_file: .env
-    command: cp -r /app/build/. /frontend_static/
+    command: sh -c "cp -r /app/build/. /frontend_static/ && tail -f /dev/null"
     volumes:
       - static_volume:/frontend_static
   gateway:
